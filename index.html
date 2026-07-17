@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Quick Question 😏</title>
+    <style>
+        body {
+            background-color: #5c061c; /* Deep Burgundy / خلفية كبدية غامقة فخمة */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border: 2px solid #fbcfe8; /* حدود زهرية */
+            max-width: 420px;
+            width: 85%;
+            position: relative;
+        }
+
+        h1 {
+            color: #5c061c; /* كبدي غامق */
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 60px;
+            align-items: center;
+            position: relative;
+        }
+
+        .btn {
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.2s;
+        }
+
+        /* زر نعم باللون الكبدي */
+        #yes-btn {
+            background-color: #5c061c; 
+            color: #fce7f3; /* كتابة زهرية ناعمة */
+            box-shadow: 0 4px 12px rgba(92, 6, 28, 0.2);
+        }
+        #yes-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* زر لا الزهري البيهرب */
+        #no-btn {
+            background-color: #fce7f3; /* زهري ناعم */
+            color: #5c061c;
+            position: absolute;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        /* واجهة النجاح */
+        .success-message {
+            display: none;
+        }
+        .success-message h2 {
+            color: #5c061c;
+            font-size: 1.8rem;
+            line-height: 1.6;
+            margin: 15px 0;
+            font-weight: 600;
+        }
+        .mischievous-emoji {
+            font-size: 50px;
+            margin-bottom: 10px;
+            display: inline-block;
+            animation: smirk 1s ease infinite alternate;
+        }
+
+        @keyframes smirk {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1) rotate(5deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="quiz-container">
+        <!-- الواجهة الأولى -->
+        <div id="question-zone">
+            <h1>Do you love me? 🌸</h1>
+            <div class="buttons-container">
+                <button class="btn" id="yes-btn" onclick="showLove()">Yes</button>
+                <button class="btn" id="no-btn" onmouseover="moveNoButton()" onclick="moveNoButton()">No</button>
+            </div>
+        </div>
+
+        <!-- الواجهة الثانية: بعد ما يضغط Yes غصباً عنه -->
+        <div class="success-message" id="success-zone">
+            <div class="mischievous-emoji">😏</div>
+            <h2>Yep, I know it! So you're interested...</h2>
+        </div>
+    </div>
+
+    <script>
+        function moveNoButton() {
+            const noBtn = document.getElementById('no-btn');
+            
+            const padding = 100;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+            
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        function showLove() {
+            document.getElementById('question-zone').style.display = 'none';
+            document.getElementById('success-zone').style.display = 'block';
+            document.getElementById('no-btn').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
