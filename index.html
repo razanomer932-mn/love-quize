@@ -6,7 +6,7 @@
     <title>A Quick Question 😏</title>
     <style>
         body {
-            background-color: #5c061c; /* Deep Burgundy / خلفية كبدية غامقة فخمة */
+            background-color: #5c061c; /* Deep Burgundy / خلفية كبدية غامقة */
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             display: flex;
             justify-content: center;
@@ -29,7 +29,7 @@
         }
 
         h1 {
-            color: #5c061c; /* كبدي غامق */
+            color: #5c061c; 
             font-size: 2rem;
             margin-bottom: 30px;
         }
@@ -51,12 +51,15 @@
             border: none;
             cursor: pointer;
             transition: transform 0.1s ease, background-color 0.2s;
+            /* منع التحديد والـ zoom التلقائي في الموبايل عند اللمس السريع */
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
         }
 
         /* زر نعم باللون الكبدي */
         #yes-btn {
             background-color: #5c061c; 
-            color: #fce7f3; /* كتابة زهرية ناعمة */
+            color: #fce7f3; 
             box-shadow: 0 4px 12px rgba(92, 6, 28, 0.2);
         }
         #yes-btn:active {
@@ -65,10 +68,10 @@
 
         /* زر لا الزهري البيهرب */
         #no-btn {
-            background-color: #fce7f3; /* زهري ناعم */
+            background-color: #fce7f3; 
             color: #5c061c;
             position: absolute;
-            transition: all 0.2s ease;
+            transition: all 0.15s ease; /* سرعة انتقال مناسبة للموبايل */
             white-space: nowrap;
         }
 
@@ -104,11 +107,12 @@
             <h1>Do you love me? 🌸</h1>
             <div class="buttons-container">
                 <button class="btn" id="yes-btn" onclick="showLove()">Yes</button>
-                <button class="btn" id="no-btn" onmouseover="moveNoButton()" onclick="moveNoButton()">No</button>
+                <!-- ضفنا هنا حدث touchstart للموبايل بجانب mouseover للابتوب عشان يهرب في الحالتين قبل الضغط -->
+                <button class="btn" id="no-btn" onmouseover="moveNoButton()" ontouchstart="moveNoButton(event)" onclick="moveNoButton(event)">No</button>
             </div>
         </div>
 
-        <!-- الواجهة الثانية: بعد ما يضغط Yes غصباً عنه -->
+        <!-- الواجهة الثانية -->
         <div class="success-message" id="success-zone">
             <div class="mischievous-emoji">😏</div>
             <h2>Yep, I know it! So you're interested...</h2>
@@ -116,13 +120,20 @@
     </div>
 
     <script>
-        function moveNoButton() {
+        function moveNoButton(event) {
+            // لو كان اللمس في الموبايل، بنمنع الحدث التلقائي عشان ما يفتكرها ضغطة عادية ويقيف
+            if (event) {
+                event.preventDefault();
+            }
+
             const noBtn = document.getElementById('no-btn');
             
-            const padding = 100;
+            // تحديد مسافة أمان (Padding) أصغر عشان شاشات الموبايل الضيقة
+            const padding = 60;
             const maxX = window.innerWidth - noBtn.offsetWidth - padding;
             const maxY = window.innerHeight - noBtn.offsetHeight - padding;
             
+            // توليد أماكن عشوائية جديدة
             const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
             const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
             
